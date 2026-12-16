@@ -53,3 +53,15 @@ def fetch_recent(seen_ids, days=7):
         raise RuntimeError(f"relay error: {j.get('error')}")
     return [{**m, "from": parseaddr(m.get("from", ""))[1].lower()}
             for m in j.get("messages", []) if m["id"] not in seen_ids]
+
+
+def ping():
+    """Health check: returns the Google account the relay runs as."""
+    if not _ok():
+        return None
+    r = requests.get(RELAY_URL, params={"secret": RELAY_SECRET, "action": "ping"}, timeout=60)
+    r.raise_for_status()
+    j = r.json()
+    if not j.get("ok"):
+        raise RuntimeError(f"relay error: {j.get('error')}")
+    return j.get("account")

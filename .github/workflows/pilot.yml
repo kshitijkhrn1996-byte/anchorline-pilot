@@ -6,7 +6,7 @@ on:
     - cron: "17 */2 * * *"    # every 2h: read Karthik's emails, apply condition changes
   workflow_dispatch:
     inputs:
-      mode: {description: "open | close | inbox", default: "inbox"}
+      mode: {description: "open | close | inbox | ping (preflight check, no trades, no email)", default: "ping"}
 concurrency: {group: pilot, cancel-in-progress: false}
 permissions: {contents: write}
 jobs:

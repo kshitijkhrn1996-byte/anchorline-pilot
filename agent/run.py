@@ -135,6 +135,7 @@ def process_inbox():
     except Exception as e:
         print("imap failed", e)
         return []
+    print(f"inbox: {len(msgs)} new email(s)")
     changes = []
     rulesf = load("rules.json", {"current": {}, "history": []})
     for m in msgs:
@@ -323,7 +324,34 @@ AI cost of this run: ${llm.cost_usd():.4f}. Dashboard: {DASHBOARD_URL}<br>Paper 
 
 
 # ---------------------------------------------------------------- modes
+def preflight():
+    """Check every external connection and print the result. Places no orders, sends no email."""
+    ok = True
+    def check(name, fn):
+        nonlocal ok
+        try:
+            print(f"[ok]   {name}: {fn()}")
+        except Exception as e:
+            ok = False
+            from config import RELAY_SECRET, RELAY_URL
+            msg = repr(e)
+            for v in (RELAY_SECRET, RELAY_URL):
+                if v:
+                    msg = msg.replace(v, "***")
+            print(f"[FAIL] {name}: {msg}")
+    check("mail relay (Apps Script)", lambda: f"runs as {mail.ping()}" if mail._ok() else (_ for _ in ()).throw(RuntimeError("RELAY_URL/RELAY_SECRET missing")))
+    check("alpaca paper account", lambda: (lambda a: f"{a['status']}, equity ${float(a['equity']):,.2f}, cash ${float(a['cash']):,.2f}")(broker.account()))
+    check("alpaca clock", lambda: (lambda c: f"open={c['is_open']} next_open={c['next_open']}")(broker.clock()))
+    check("news", lambda: f"{len(news.collect())} items")
+    check("gemini", lambda: f"{llm.ask_json('Return JSON {\"ok\": true}')} (cost ${llm.cost_usd():.5f})")
+    print("PREFLIGHT", "PASSED" if ok else "FAILED")
+    if not ok:
+        sys.exit(1)
+
+
 def main(mode):
+    if mode == "ping":
+        return preflight()
     run = {"date": TODAY, "time": NOW.isoformat(), "mode": mode}
     try:
         rule_changes = process_inbox()
