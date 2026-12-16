@@ -342,7 +342,8 @@ def preflight():
     check("mail relay (Apps Script)", lambda: f"runs as {mail.ping()}" if mail._ok() else (_ for _ in ()).throw(RuntimeError("RELAY_URL/RELAY_SECRET missing")))
     check("alpaca paper account", lambda: (lambda a: f"{a['status']}, equity ${float(a['equity']):,.2f}, cash ${float(a['cash']):,.2f}")(broker.account()))
     check("alpaca clock", lambda: (lambda c: f"open={c['is_open']} next_open={c['next_open']}")(broker.clock()))
-    check("news", lambda: f"{len(news.collect())} items")
+    check("news (alpaca)", lambda: f"{len(news.alpaca_news())} items")
+    check("news (SEC 8-K)", lambda: (lambda n: f"{n} filings" if n else (_ for _ in ()).throw(RuntimeError("0 filings - see line above")))(len(news.sec_8k())))
     check("gemini", lambda: f"{llm.ask_json('Return JSON {\"ok\": true}')} (cost ${llm.cost_usd():.5f})")
     print("PREFLIGHT", "PASSED" if ok else "FAILED")
     if not ok:

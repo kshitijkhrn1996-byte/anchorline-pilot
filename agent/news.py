@@ -33,7 +33,7 @@ def _cik_to_ticker():
     if _ticker_cache is None:
         try:
             j = requests.get("https://www.sec.gov/files/company_tickers.json",
-                             headers={"User-Agent": SEC_UA}, timeout=30).json()
+                             headers={"User-Agent": SEC_UA, "Accept-Encoding": "gzip, deflate"}, timeout=30).json()
             _ticker_cache = {int(v["cik_str"]): v["ticker"] for v in j.values()}
         except Exception as e:
             print("sec tickers failed", e)
@@ -47,7 +47,13 @@ def sec_8k(limit=60):
            f"&company=&dateb=&owner=include&count={limit}&output=atom")
     out = []
     try:
-        root = ET.fromstring(requests.get(url, headers={"User-Agent": SEC_UA}, timeout=30).content)
+        r = requests.get(url, headers={"User-Agent": SEC_UA, "Accept-Encoding": "gzip, deflate"}, timeout=30)
+        if r.status_code != 200 or b"<feed" not in r.content[:2000]:
+            hint = " (SEC blocked the request: set the SEC_USER_AGENT variable to 'Name contact-email')" \
+                if (r.status_code in (403, 429) or b"Undeclared Automated Tool" in r.content) else ""
+            print(f"sec feed unavailable: HTTP {r.status_code}{hint}")
+            return out
+        root = ET.fromstring(r.content)
     except Exception as e:
         print("sec failed", e)
         return out
