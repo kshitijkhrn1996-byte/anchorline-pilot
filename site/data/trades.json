@@ -1,1 +1,118 @@
-[]
+[
+  {
+    "id": "2026-12-16-MRK-a911",
+    "symbol": "MRK",
+    "side": "buy",
+    "qty": 65,
+    "ref_price": 134.21,
+    "size_pct": 8.72,
+    "confidence": 0.8,
+    "reason": "Merck reported positive topline results from the Phase 3 CORALreef Combination study evaluating LIPFENDRA with rosuvastatin in hypercholesterolemia. Successful Phase 3 readouts for major metabolic indications typically draw immediate institutional buying interest over the 1-3 day window. The thesis would be invalidated if broader market weakness overshadows the readout or if deeper data reveals unanticipated safety concerns.",
+    "news": {
+      "id": "alp-145976143",
+      "source": "fiscal.ai",
+      "headline": "Merck Announces Positive Phase 3 Results for LIPFENDRA Combination Therapy",
+      "url": "https://www.nasdaq.com/articles/merckmrk-expands-lipfendra-opportunity-phase-3-combination-success-across-four-statin",
+      "published": "2026-12-16T21:01:45Z"
+    },
+    "source_trust": 0.6,
+    "rules_in_force": {
+      "max_position_pct": 10.0,
+      "max_hold_days": 3,
+      "min_cash_pct": 10.0
+    },
+    "opened_date": "2026-12-16",
+    "entry_order_id": "56f72af9-56df-44d8-b797-13703c201719",
+    "entry_price": null,
+    "status": "pending",
+    "exit_order_id": null,
+    "exit_price": null
+  },
+  {
+    "id": "2026-12-16-QBTS-808a",
+    "symbol": "QBTS",
+    "side": "buy",
+    "qty": 893,
+    "ref_price": 8.69,
+    "size_pct": 7.76,
+    "confidence": 0.75,
+    "reason": "D-Wave secured a $15M purchase agreement with QuantumCT for a 17-qubit gate-model system, representing its first commercial gate-model quantum sale. For a pure-play quantum firm, landmark commercial hardware sales validate commercialization and tend to spark sharp multi-day speculative rallies. The thesis would fail if dilution or financing concerns dilute momentum.",
+    "news": {
+      "id": "alp-145817494",
+      "source": "fiscal.ai",
+      "headline": "QuantumCT Enters into $15M Purchase Agreement for a D-Wave Gate-Model Quantum Computer",
+      "url": "https://www.barchart.com/press-releases/9307258/quantumct-enters-into-15m-purchase-agreement-for-a-d-wave-gate-model-quantum-computer",
+      "published": "2026-12-16T19:02:59Z"
+    },
+    "source_trust": 0.6,
+    "rules_in_force": {
+      "max_position_pct": 10.0,
+      "max_hold_days": 3,
+      "min_cash_pct": 10.0
+    },
+    "opened_date": "2026-12-16",
+    "entry_order_id": "2de73aab-8ff4-4639-ad6c-609f5de651dc",
+    "entry_price": null,
+    "status": "pending",
+    "exit_order_id": null,
+    "exit_price": null
+  },
+  {
+    "id": "2026-12-16-FLG-db16",
+    "symbol": "FLG",
+    "side": "buy",
+    "qty": 848,
+    "ref_price": 9.15,
+    "size_pct": 7.76,
+    "confidence": 0.75,
+    "reason": "Regulatory filings revealed that Steven Mnuchin's affiliated fund Liberty 77 Capital purchased $50.1 million in Flagstar Bank common shares. A high-conviction insider purchase of this scale is a potent signal of undervaluation and turnaround confidence that routinely drives multi-day appreciation. This thesis would be disproven if broader regional banking sentiment deteriorates sharply.",
+    "news": {
+      "id": "alp-145817491",
+      "source": "fiscal.ai",
+      "headline": "Liberty 77 Capital Discloses $50.1 Million Share Purchase in Flagstar Bank",
+      "url": "https://finviz.com/news/434217/why-is-flagstar-bank-stock-climbing-today",
+      "published": "2026-12-16T19:02:58Z"
+    },
+    "source_trust": 0.6,
+    "rules_in_force": {
+      "max_position_pct": 10.0,
+      "max_hold_days": 3,
+      "min_cash_pct": 10.0
+    },
+    "opened_date": "2026-12-16",
+    "entry_order_id": "b93f7248-e952-434d-a020-d2d16912f9e9",
+    "entry_price": null,
+    "status": "pending",
+    "exit_order_id": null,
+    "exit_price": null
+  },
+  {
+    "id": "2026-12-16-MSI-c2c9",
+    "symbol": "MSI",
+    "side": "buy",
+    "qty": 14,
+    "ref_price": 542.2,
+    "size_pct": 7.59,
+    "confidence": 0.7,
+    "reason": "Motorola Solutions' D-Fend Solutions was awarded an IDIQ contract worth up to $200 million for counter-drone technology from the U.S. military. Defense and counter-drone systems are in high structural demand, and sizable contract awards provide near-term revenue tailwinds. A broad defense sector pullback or order execution delays would invalidate the short-term thesis.",
+    "news": {
+      "id": "alp-146016772",
+      "source": "fiscal.ai",
+      "headline": "Motorola Solutions' D-Fend Solutions Awarded Up to $200 Million Military Counter-Drone Contract",
+      "url": "https://www.businesswire.com/newsroom/industry/technology/telecommunications",
+      "published": "2026-12-16T21:31:32Z"
+    },
+    "source_trust": 0.6,
+    "rules_in_force": {
+      "max_position_pct": 10.0,
+      "max_hold_days": 3,
+      "min_cash_pct": 10.0
+    },
+    "opened_date": "2026-12-16",
+    "entry_order_id": "b1ba8d2b-365c-48e3-8162-ed27d0928cda",
+    "entry_price": null,
+    "status": "pending",
+    "exit_order_id": null,
+    "exit_price": null
+  }
+]
