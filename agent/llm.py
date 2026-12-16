@@ -22,5 +22,5 @@ def ask_json(prompt, system=""):
     USAGE["calls"] += 1
     USAGE["in"] += u.get("promptTokenCount", 0)
     USAGE["out"] += u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)
-    text = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
+    text = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"] if not p.get("thought"))
     return json.loads(text)

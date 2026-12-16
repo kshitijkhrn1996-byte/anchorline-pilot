@@ -10,7 +10,7 @@ ALPACA_SECRET = os.environ.get("ALPACA_SECRET_KEY", "")
 ALPACA_TRADE = "https://paper-api.alpaca.markets"   # paper ONLY - never change
 ALPACA_DATA = "https://data.alpaca.markets"
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
 # USD per 1M tokens, used for the daily cost line on the dashboard
 GEMINI_PRICE_IN = float(os.environ.get("GEMINI_PRICE_IN", "0.30"))
 GEMINI_PRICE_OUT = float(os.environ.get("GEMINI_PRICE_OUT", "2.50"))

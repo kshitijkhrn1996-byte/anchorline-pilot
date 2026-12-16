@@ -11,9 +11,11 @@ def alpaca_news(hours=20):
     start = (dt.datetime.utcnow() - dt.timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
     out = []
     try:
-        for n in broker.news(start, limit=50):
-            if not n.get("symbols"):
+        for n in broker.news(start):
+            syms = [x for x in n.get("symbols", []) if re.fullmatch(r"[A-Z]{1,5}", x)]  # US tickers only
+            if not syms:
                 continue
+            n["symbols"] = syms
             out.append({"id": f"alp-{n['id']}", "source": (n.get("source") or "alpaca").lower(),
                         "headline": n["headline"], "summary": (n.get("summary") or "")[:500],
                         "url": n.get("url"), "symbols": n["symbols"][:5],

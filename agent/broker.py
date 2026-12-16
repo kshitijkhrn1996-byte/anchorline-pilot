@@ -73,6 +73,13 @@ def history(period="1M", timeframe="1D"):
     return _get(ALPACA_TRADE, "/v2/account/portfolio/history", period=period, timeframe=timeframe)
 
 
-def news(start_iso, limit=50):
-    return _get(ALPACA_DATA, "/v1beta1/news", start=start_iso, limit=limit,
-                sort="desc", include_content="false").get("news", [])
+def news(start_iso, pages=5):
+    out, tok = [], None
+    for _ in range(pages):
+        p = {"start": start_iso, "limit": 50, "sort": "desc", "include_content": "false"}
+        if tok: p["page_token"] = tok
+        j = _get(ALPACA_DATA, "/v1beta1/news", **p)
+        out += j.get("news", [])
+        tok = j.get("next_page_token")
+        if not tok: break
+    return out
