@@ -1,0 +1,44 @@
+name: pilot
+on:
+  schedule:
+    - cron: "45 13 * * 1-5"   # 19:15 IST, ~45 min before US open: news -> orders -> evening report
+    - cron: "15 20 * * 1-5"   # 01:45 IST, ~45 min before US close: exits at hold limit / pilot end
+    - cron: "17 */2 * * *"    # every 2h: read Karthik's emails, apply condition changes
+  workflow_dispatch:
+    inputs:
+      mode: {description: "open | close | inbox", default: "inbox"}
+concurrency: {group: pilot, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: pick mode
+        id: m
+        run: |
+          if [ -n "${{ github.event.inputs.mode }}" ]; then echo "mode=${{ github.event.inputs.mode }}" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.schedule }}" = "45 13 * * 1-5" ]; then echo "mode=open" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event.schedule }}" = "15 20 * * 1-5" ]; then echo "mode=close" >> $GITHUB_OUTPUT
+          else echo "mode=inbox" >> $GITHUB_OUTPUT; fi
+      - name: run agent
+        env:
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+          REPORT_TO: squad_1@pg27.mesaschool.co
+          DASHBOARD_URL: ${{ vars.DASHBOARD_URL }}
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: python agent/run.py ${{ steps.m.outputs.mode }}
+      - name: commit state (triggers Vercel redeploy)
+        if: always()
+        run: |
+          git config user.name "anchorline-bot"; git config user.email "bot@users.noreply.github.com"
+          git add site/data
+          git diff --cached --quiet || (git commit -m "pilot ${{ steps.m.outputs.mode }} $(date -u +%FT%TZ)" && (git push || (git pull --rebase && git push)))

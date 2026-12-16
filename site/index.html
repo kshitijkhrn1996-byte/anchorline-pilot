@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anchorline Capital — News-Driven Pilot</title>
+<script src="chart.umd.js"></script>
+<style>
+:root{--ink:#1b2430;--mut:#6b7684;--line:#e3e7ec;--bg:#f6f8fa;--acc:#1f5f8b;--pos:#13795b;--neg:#b42318}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#0f2a3d;color:#fff;padding:16px 24px}header h1{margin:0;font-size:18px}header p{margin:2px 0 0;color:#b8c7d3;font-size:12px}
+nav{display:flex;gap:4px;padding:0 24px;background:#0f2a3d}nav a{color:#b8c7d3;padding:8px 14px;text-decoration:none;border-radius:6px 6px 0 0}
+nav a.on{background:var(--bg);color:var(--ink);font-weight:600}
+main{padding:20px 24px;max-width:1200px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}.k{color:var(--mut);font-size:12px}.v{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#eef2f5;font-weight:600}.pos{color:var(--pos)}.neg{color:var(--neg)}.tag{font-size:11px;padding:1px 6px;border-radius:9px;background:#eef2f5}
+h2{font-size:15px;margin:22px 0 8px}small{color:var(--mut)}select{font:inherit;padding:4px}.scroll{overflow-x:auto}
+</style></head><body>
+<header><h1>Anchorline Capital — News-Driven Trading Pilot</h1><p>Paper trading only (Alpaca paper account, $100,000 of pretend money). Not investment advice. <span id="upd"></span></p></header>
+<nav><a href="?view=karthik" id="n-karthik">Investment head (full)</a><a href="?view=family" id="n-family">Family view</a><a href="?view=owner" id="n-owner">Owner summary</a></nav>
+<main id="app">Loading…</main>
+<script>
+const V=new URLSearchParams(location.search).get('view')||'owner';document.getElementById('n-'+V)?.classList.add('on');
+const J=f=>fetch('data/'+f+'?'+Date.now()).then(r=>r.ok?r.json():null).catch(()=>null);
+const $=n=>'$'+Number(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const pc=x=>x==null?'–':`<span class="${x>=0?'pos':'neg'}">${x>=0?'+':''}${x.toFixed(2)}%</span>`;
+const esc=s=>(s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+(async()=>{
+ const [trades,runs,eq,trust,rules,emails,fams]=await Promise.all(['trades.json','runs.json','equity.json','trust.json','rules.json','emails.json','families.json'].map(J));
+ const T=trades||[],E=eq||[],R=runs||[];const last=E.at(-1)||{equity:100000,cash:100000};const START=100000;
+ const ret=(last.equity/START-1)*100, closed=T.filter(t=>t.status==='closed'), wins=closed.filter(t=>t.pnl>0);
+ const realised=closed.reduce((a,t)=>a+t.pnl,0), open=T.filter(t=>['open','pending','closing'].includes(t.status));
+ document.getElementById('upd').textContent=last.t?'· Last update '+new Date(last.t).toLocaleString():'';
+ const costByDay={};R.forEach(r=>costByDay[r.date]=(costByDay[r.date]||0)+(r.cost_usd||0));
+ const totalCost=Object.values(costByDay).reduce((a,b)=>a+b,0);
+ const kpis=(arr)=>`<div class="grid">${arr.map(([k,v])=>`<div class="card"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}</div>`;
+ const chart=(id,scale=1)=>{setTimeout(()=>{const c=document.getElementById(id);if(!c||!E.length||typeof Chart==='undefined')return;new Chart(c,{type:'line',data:{labels:E.map(e=>new Date(e.t).toLocaleDateString(undefined,{month:'short',day:'numeric',hour:'2-digit'})),datasets:[{data:E.map(e=>e.equity*scale),borderColor:'#1f5f8b',tension:.2,pointRadius:2,fill:false}]},options:{plugins:{legend:{display:false}},scales:{y:{ticks:{callback:v=>'$'+v.toLocaleString()}}}}})},0);return `<div class="card"><canvas id="${id}" height="90"></canvas></div>`};
+ const tradeRow=t=>`<tr><td>${t.opened_date}<br><small>${t.closed_date?'→ '+t.closed_date:''}</small></td><td><b>${t.side.toUpperCase()} ${t.symbol}</b><br><small>${t.qty} sh · ${t.size_pct}%</small></td>
+  <td>${t.entry_price?.toFixed?.(2)??'–'} → ${t.exit_price?.toFixed?.(2)??'–'}</td><td>${pc(t.pnl_pct)}<br><small>${t.pnl!=null?$(t.pnl):''}</small></td><td><span class="tag">${t.status}</span></td>
+  <td>${esc(t.reason)}<br><small>News (${esc(t.news.source)}, trust ${(+t.source_trust).toFixed(2)}, conf ${t.confidence}): <a href="${esc(t.news.url)}" target="_blank">${esc(t.news.headline)}</a>${t.exit_reason?'<br>Exit: '+esc(t.exit_reason):''}</small></td></tr>`;
+ const tradesTbl=list=>`<div class="scroll"><table><tr><th>Opened</th><th>Trade</th><th>Entry → Exit</th><th>Result</th><th>Status</th><th>Reason &amp; news</th></tr>${list.slice().reverse().map(tradeRow).join('')||'<tr><td colspan=6>No trades yet.</td></tr>'}</table></div>`;
+ let h='';
+ if(V==='karthik'){
+  h+=kpis([['Portfolio value',$(last.equity)],['Return',pc(ret)],['Cash',$(last.cash)],['Completed trades',closed.length+' / 20'],['Win rate',closed.length?Math.round(wins.length/closed.length*100)+'%':'–'],['Realised P&L',$(realised)],['Open positions',open.length],['AI cost to date','$'+totalCost.toFixed(4)]]);
+  h+='<h2>Portfolio value</h2>'+chart('c1');
+  h+='<h2>Every trade, with its reason and news</h2>'+tradesTbl(T);
+  h+=`<h2>Daily runs and running cost</h2><div class="scroll"><table><tr><th>Date</th><th>Run</th><th>News read</th><th>Orders</th><th>Notes</th><th>LLM calls</th><th>Cost (USD)</th></tr>${R.slice().reverse().map(r=>`<tr><td>${r.date}</td><td>${r.mode}</td><td>${r.news_items??''}</td><td>${(r.placed||[]).length}${r.exits?.length?' · '+r.exits.length+' exits':''}</td><td><small>${esc(r.error||r.no_trade_reason||r.note||'')}${r.rule_changes?.length?'<br><b>Rule change:</b> '+esc(r.rule_changes.join('; ')):''}${r.rejected?.length?'<br>Rejected: '+esc(r.rejected.map(x=>x.symbol+' ('+x.why+')').join(', ')):''}</small></td><td>${r.llm?.calls??0}</td><td>$${(r.cost_usd||0).toFixed(4)}</td></tr>`).join('')}</table></div>
+  <p><small>Cost per day: ${Object.entries(costByDay).map(([d,c])=>d+': $'+c.toFixed(4)).join(' · ')||'–'} (Gemini API; GitHub Actions and Vercel hosting are on free tiers, Alpaca paper is free).</small></p>`;
+  h+=`<h2>Source trust (learned from closed trades)</h2><table><tr><th>Source</th><th>Trust</th><th>Wins</th><th>Losses</th></tr>${Object.entries(trust||{}).map(([s,v])=>`<tr><td>${esc(s)}</td><td>${v.score.toFixed(2)}</td><td>${v.wins}</td><td>${v.losses}</td></tr>`).join('')||'<tr><td colspan=4>All sources start at 0.60; trust updates after each trade closes.</td></tr>'}</table>`;
+  const cur=rules?.current||{};h+=`<h2>Pilot conditions</h2><div class="card"><small>Defaults: max 10% per stock · keep ≥10% cash · sell within 3 trading days · long only.</small><br>Changes in force: <code>${esc(JSON.stringify(cur))}</code>
+   <ul>${(rules?.history||[]).map(x=>`<li>${new Date(x.date).toLocaleString()}: <b>${esc(x.summary)}</b> <small>(${esc(x.subject)})</small></li>`).join('')}</ul></div>`;
+  h+=`<h2>Emails received</h2><table><tr><th>Date</th><th>From</th><th>Subject</th><th>Action</th></tr>${(emails?.log||[]).slice().reverse().map(e=>`<tr><td><small>${esc(e.date)}</small></td><td>${esc(e.from)}</td><td>${esc(e.subject)}</td><td>${esc(e.action)}</td></tr>`).join('')||'<tr><td colspan=4>None yet.</td></tr>'}</table>`;
+ } else if(V==='family'){
+  const F=fams||[];const id=+(new URLSearchParams(location.search).get('family')||1);const f=F.find(x=>x.id===id)||F[0]||{name:'Family',share:1/14};
+  const mine=last.equity*f.share, start=START*f.share;
+  h+=`<p>Showing: <select onchange="location.search='?view=family&family='+this.value">${F.map(x=>`<option value="${x.id}" ${x.id===f.id?'selected':''}>${x.name}</option>`).join('')}</select> <small>(representative view for a family point of contact)</small></p>`;
+  h+=kpis([['Your share of the pilot',(f.share*100).toFixed(1)+'%'],['Your starting value',$(start)],['Your value now',$(mine)],['Change',pc(ret)],['Completed trades',closed.length]]);
+  h+='<h2>Your share over time</h2>'+chart('c2',f.share);
+  h+=`<h2>Recent trades (your share of each)</h2><div class="scroll"><table><tr><th>Date</th><th>Stock</th><th>Why</th><th>Result</th><th>Your P&L</th></tr>${T.slice(-15).reverse().map(t=>`<tr><td>${t.opened_date}</td><td>${t.symbol}</td><td>${esc(t.news.headline)}</td><td>${pc(t.pnl_pct)}</td><td>${t.pnl!=null?$(t.pnl*f.share):'open'}</td></tr>`).join('')}</table></div>
+  <p><small>All families share the same pool pro-rata; your value = portfolio value × your share. Paper trading pilot only.</small></p>`;
+ } else {
+  const best=closed.slice().sort((a,b)=>b.pnl_pct-a.pnl_pct)[0], worst=closed.slice().sort((a,b)=>a.pnl_pct-b.pnl_pct)[0];
+  h+=kpis([['Portfolio value',$(last.equity)],['Since start',pc(ret)],['Profit / loss',$(last.equity-START)],['Completed trades',closed.length],['Win rate',closed.length?Math.round(wins.length/closed.length*100)+'%':'–'],['Cash on hand',$(last.cash)]]);
+  h+=chart('c3');
+  h+=`<h2>In one line</h2><div class="card">${closed.length?`Best trade: <b>${best.symbol}</b> ${pc(best.pnl_pct)} · Worst trade: <b>${worst.symbol}</b> ${pc(worst.pnl_pct)} · `:''}${open.length} positions open now. Every trade is tied to a news item and sold within ${(rules?.current?.max_hold_days)||3} trading days; no stock is ever more than ${(rules?.current?.max_position_pct)||10}% of the portfolio.</div>`;
+ }
+ document.getElementById('app').innerHTML=h;
+})();
+</script></body></html>
