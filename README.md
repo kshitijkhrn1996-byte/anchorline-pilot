@@ -41,6 +41,8 @@ GitHub repo → Settings → Secrets and variables → Actions:
 - Secrets: `ALPACA_KEY_ID`, `ALPACA_SECRET_KEY` (paper), `GEMINI_API_KEY`, `SMTP_USER` (the system's Gmail address), `SMTP_APP_PASSWORD` (a Gmail App Password; 2-Step Verification is required)
 - Variables: `DASHBOARD_URL`, `SEC_USER_AGENT` (e.g. `AnchorlinePilot you@example.com`)
 
+Live dashboard: https://anchorline-pilot-lovat.vercel.app/ (`?view=karthik`, `?view=family`, `?view=owner`)
+
 Vercel: import the repo with no framework. `vercel.json` serves `site/`.
 
 Manual run: Actions → pilot → Run workflow → mode `open` / `close` / `inbox`.

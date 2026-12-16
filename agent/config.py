@@ -19,7 +19,7 @@ SMTP_USER = os.environ.get("SMTP_USER", "")          # the system's own mailbox
 SMTP_PASS = os.environ.get("SMTP_APP_PASSWORD", "")
 REPORT_TO = os.environ.get("REPORT_TO", "squad_1@pg27.mesaschool.co")
 TRUSTED_SENDER = os.environ.get("TRUSTED_SENDER", REPORT_TO).lower()
-DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "")
+DASHBOARD_URL = os.environ.get("DASHBOARD_URL") or "https://anchorline-pilot-lovat.vercel.app/"
 SEC_UA = os.environ.get("SEC_USER_AGENT", "AnchorlinePilot research-bot admin@example.com")
 
 PILOT_START = "2026-12-14"
