@@ -82,3 +82,55 @@ function setupCheck() {
   Logger.log('Secret set: ' + (s && s.length >= 16) + ' | unread from owner: ' +
              GmailApp.search('from:' + OWNER + ' is:unread newer_than:7d').length);
 }
+
+/* ------------------------------------------------------------------ scheduler
+ * GitHub's own cron is unreliable for this repo, so this script starts the pilot runs.
+ * Script property GITHUB_TOKEN = a GitHub token with access to the repo (Actions: write).
+ * Run installScheduler() once from the editor; it adds a 10-minute time trigger for tick().
+ */
+var REPO = 'kshitijkhrn1996-byte/anchorline-pilot';
+var WINDOWS = [  // UTC minutes since midnight, weekdays only
+  { mode: 'open',  from: 13 * 60 + 40, to: 14 * 60 + 25 },   // 19:10-19:55 IST, before the US open
+  { mode: 'close', from: 20 * 60 + 5,  to: 20 * 60 + 45 }    // 01:35-02:15 IST, before the US close
+];
+
+function dispatch_(mode) {
+  var token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+  var r = UrlFetchApp.fetch('https://api.github.com/repos/' + REPO + '/actions/workflows/pilot.yml/dispatches', {
+    method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' },
+    payload: JSON.stringify({ ref: 'main', inputs: { mode: mode } })
+  });
+  Logger.log(mode + ' -> HTTP ' + r.getResponseCode() + ' ' + r.getContentText());
+  return r.getResponseCode() === 204;
+}
+
+function tick() {
+  var now = new Date();
+  var day = now.getUTCDay();
+  var mins = now.getUTCHours() * 60 + now.getUTCMinutes();
+  var date = now.toISOString().slice(0, 10);
+  var props = PropertiesService.getScriptProperties();
+  if (day >= 1 && day <= 5) {
+    for (var i = 0; i < WINDOWS.length; i++) {
+      var w = WINDOWS[i], key = 'last_' + w.mode;
+      if (mins >= w.from && mins < w.to && props.getProperty(key) !== date) {
+        if (dispatch_(w.mode)) props.setProperty(key, date);
+        return;
+      }
+    }
+  }
+  // inbox check every 2 hours
+  var last = Number(props.getProperty('last_inbox_ms') || 0);
+  if (now.getTime() - last > 115 * 60 * 1000) {
+    if (dispatch_('inbox')) props.setProperty('last_inbox_ms', String(now.getTime()));
+  }
+}
+
+function installScheduler() {
+  ScriptApp.getProjectTriggers().forEach(function (t) {
+    if (t.getHandlerFunction() === 'tick') ScriptApp.deleteTrigger(t);
+  });
+  ScriptApp.newTrigger('tick').timeBased().everyMinutes(10).create();
+  Logger.log('Scheduler installed; token set: ' + !!PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN'));
+}

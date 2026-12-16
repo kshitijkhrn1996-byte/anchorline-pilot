@@ -377,8 +377,13 @@ def main(mode):
             trades = sync_fills(trades)
         trust, lessons = learn(trades)
         placed, decision, quiet = [], {}, None
+        already = any(r.get("date") == TODAY and r.get("mode") == "open" and "placed" in r
+                      for r in load("runs.json", []))
         if mode == "open":
-            if TODAY > PILOT_END:
+            if already:
+                quiet = "Today's trading run already happened; this duplicate run only re-checked exits."
+                run["note"] = "duplicate open run skipped"
+            elif TODAY > PILOT_END:
                 quiet = "The pilot window has ended; no new positions."
             else:
                 acct = broker.account()
@@ -396,7 +401,7 @@ def main(mode):
         to_report = [t for t in trades if t["status"] == "closed" and t["id"] not in reported]
         run["exits"] = [t["id"] for t in exits]
         run["lessons"] = lessons
-        if mode == "open" or TODAY >= PILOT_END:
+        if (mode == "open" and not already) or (mode == "close" and TODAY >= PILOT_END):
             if report(acct, placed, exits, to_report, decision, lessons, rule_changes, broker.positions(), quiet):
                 save("reported.json", sorted(reported | {t["id"] for t in to_report}))
     except Exception as e:
