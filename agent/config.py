@@ -15,8 +15,8 @@ GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
 GEMINI_PRICE_IN = float(os.environ.get("GEMINI_PRICE_IN", "0.30"))
 GEMINI_PRICE_OUT = float(os.environ.get("GEMINI_PRICE_OUT", "2.50"))
 
-SMTP_USER = os.environ.get("SMTP_USER", "")          # the system's own mailbox
-SMTP_PASS = os.environ.get("SMTP_APP_PASSWORD", "")
+RELAY_URL = os.environ.get("RELAY_URL", "")          # Apps Script web app (relay/Code.gs)
+RELAY_SECRET = os.environ.get("RELAY_SECRET", "")
 REPORT_TO = os.environ.get("REPORT_TO", "squad_1@pg27.mesaschool.co")
 TRUSTED_SENDER = os.environ.get("TRUSTED_SENDER", REPORT_TO).lower()
 DASHBOARD_URL = os.environ.get("DASHBOARD_URL") or "https://anchorline-pilot-lovat.vercel.app/"

@@ -158,9 +158,16 @@ Return JSON: {{"is_condition_change": bool, "updates": {{key: value}}, "summary"
 EMAIL SUBJECT: {m['subject']}
 EMAIL BODY:
 {m['body']}"""
-        try:
-            res = llm.ask_json(prompt)
-        except Exception as e:
+        res = None
+        for attempt in range(3):  # the relay has already marked the email read: don't lose it to a blip
+            try:
+                res = llm.ask_json(prompt)
+                break
+            except Exception as e:
+                err = e
+                time.sleep(5)
+        if res is None:
+            e = err
             entry["action"] = f"error parsing: {e}"
             state["log"].append(entry)
             continue
@@ -176,7 +183,7 @@ EMAIL BODY:
         state["log"].append(entry)
         if res.get("reply"):
             try:
-                mail.send("Re: " + m["subject"], "<pre style='font-family:inherit'>" + res["reply"] +
+                mail.reply(m["id"], "<pre style='font-family:inherit'>" + res["reply"] +
                           f"\n\nRules now in force:\n{json.dumps(rules() | rulesf['current'], indent=1)}</pre>")
             except Exception as e:
                 print("ack failed", e)

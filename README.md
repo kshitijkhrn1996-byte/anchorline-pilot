@@ -38,7 +38,9 @@ Only mail from `squad_1@pg27.mesaschool.co` is acted on. Gemini maps the instruc
 
 ## Setup
 GitHub repo → Settings → Secrets and variables → Actions:
-- Secrets: `ALPACA_KEY_ID`, `ALPACA_SECRET_KEY` (paper), `GEMINI_API_KEY`, `SMTP_USER` (the system's Gmail address), `SMTP_APP_PASSWORD` (a Gmail App Password; 2-Step Verification is required)
+- Secrets: `ALPACA_KEY_ID`, `ALPACA_SECRET_KEY` (paper), `GEMINI_API_KEY`, `RELAY_URL` (the Apps Script web-app URL), `RELAY_SECRET` (the shared secret)
+
+Email goes through a Google Apps Script relay (`relay/Code.gs`) deployed on the pilot's Google account as a Web App. It sends reports and replies only to squad_1, and returns only unread mail from squad_1, marking it read. Every call must carry the shared secret, which is stored in the script's properties, not in the code.
 - Variables: `DASHBOARD_URL`, `SEC_USER_AGENT` (e.g. `AnchorlinePilot you@example.com`)
 
 Live dashboard: https://anchorline-pilot-lovat.vercel.app/ (`?view=karthik`, `?view=family`, `?view=owner`)
