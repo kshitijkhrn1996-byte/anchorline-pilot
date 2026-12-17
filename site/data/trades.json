@@ -3,7 +3,7 @@
     "id": "2026-12-16-MRK-a911",
     "symbol": "MRK",
     "side": "buy",
-    "qty": 65,
+    "qty": 65.0,
     "ref_price": 134.21,
     "size_pct": 8.72,
     "confidence": 0.8,
@@ -23,16 +23,17 @@
     },
     "opened_date": "2026-12-16",
     "entry_order_id": "56f72af9-56df-44d8-b797-13703c201719",
-    "entry_price": null,
-    "status": "pending",
+    "entry_price": 138.581538,
+    "status": "open",
     "exit_order_id": null,
-    "exit_price": null
+    "exit_price": null,
+    "entry_time": "2026-12-17T14:34:43.289346766Z"
   },
   {
     "id": "2026-12-16-QBTS-808a",
     "symbol": "QBTS",
     "side": "buy",
-    "qty": 893,
+    "qty": 893.0,
     "ref_price": 8.69,
     "size_pct": 7.76,
     "confidence": 0.75,
@@ -52,16 +53,17 @@
     },
     "opened_date": "2026-12-16",
     "entry_order_id": "2de73aab-8ff4-4639-ad6c-609f5de651dc",
-    "entry_price": null,
-    "status": "pending",
+    "entry_price": 9.306014,
+    "status": "open",
     "exit_order_id": null,
-    "exit_price": null
+    "exit_price": null,
+    "entry_time": "2026-12-17T14:34:33.02723524Z"
   },
   {
     "id": "2026-12-16-FLG-db16",
     "symbol": "FLG",
     "side": "buy",
-    "qty": 848,
+    "qty": 848.0,
     "ref_price": 9.15,
     "size_pct": 7.76,
     "confidence": 0.75,
@@ -81,16 +83,17 @@
     },
     "opened_date": "2026-12-16",
     "entry_order_id": "b93f7248-e952-434d-a020-d2d16912f9e9",
-    "entry_price": null,
-    "status": "pending",
+    "entry_price": 9.221463,
+    "status": "open",
     "exit_order_id": null,
-    "exit_price": null
+    "exit_price": null,
+    "entry_time": "2026-12-17T14:35:18.609150907Z"
   },
   {
     "id": "2026-12-16-MSI-c2c9",
     "symbol": "MSI",
     "side": "buy",
-    "qty": 14,
+    "qty": 14.0,
     "ref_price": 542.2,
     "size_pct": 7.59,
     "confidence": 0.7,
@@ -110,9 +113,10 @@
     },
     "opened_date": "2026-12-16",
     "entry_order_id": "b1ba8d2b-365c-48e3-8162-ed27d0928cda",
-    "entry_price": null,
-    "status": "pending",
+    "entry_price": 544.214285,
+    "status": "open",
     "exit_order_id": null,
-    "exit_price": null
+    "exit_price": null,
+    "entry_time": "2026-12-17T14:34:10.733548653Z"
   }
 ]
