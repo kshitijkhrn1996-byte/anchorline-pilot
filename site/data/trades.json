@@ -24,11 +24,16 @@
     "opened_date": "2026-12-16",
     "entry_order_id": "56f72af9-56df-44d8-b797-13703c201719",
     "entry_price": 138.581538,
-    "status": "closing",
+    "status": "closed",
     "exit_order_id": "75396a0b-ff1a-4cb5-bb16-858c72426789",
-    "exit_price": null,
+    "exit_price": 137.02,
     "entry_time": "2026-12-17T14:34:43.289346766Z",
-    "exit_reason": "Hold limit reached (3 trading day(s), limit 3) / pilot end"
+    "exit_reason": "Hold limit reached (3 trading day(s), limit 3) / pilot end",
+    "exit_time": "2026-12-18T18:23:04.541759812Z",
+    "pnl": -101.5,
+    "pnl_pct": -1.127,
+    "closed_date": "2026-12-18",
+    "scored": true
   },
   {
     "id": "2026-12-16-QBTS-808a",
@@ -55,11 +60,16 @@
     "opened_date": "2026-12-16",
     "entry_order_id": "2de73aab-8ff4-4639-ad6c-609f5de651dc",
     "entry_price": 9.306014,
-    "status": "closing",
+    "status": "closed",
     "exit_order_id": "ee97cac6-e352-4f77-ab09-0286fba59a88",
-    "exit_price": null,
+    "exit_price": 10.08,
     "entry_time": "2026-12-17T14:34:33.02723524Z",
-    "exit_reason": "Hold limit reached (3 trading day(s), limit 3) / pilot end"
+    "exit_reason": "Hold limit reached (3 trading day(s), limit 3) / pilot end",
+    "exit_time": "2026-12-18T18:23:04.964623044Z",
+    "pnl": 691.17,
+    "pnl_pct": 8.317,
+    "closed_date": "2026-12-18",
+    "scored": true
   },
   {
     "id": "2026-12-16-FLG-db16",
@@ -86,11 +96,16 @@
     "opened_date": "2026-12-16",
     "entry_order_id": "b93f7248-e952-434d-a020-d2d16912f9e9",
     "entry_price": 9.221463,
-    "status": "closing",
+    "status": "closed",
     "exit_order_id": "70cf2275-bf02-4965-8733-112f863556a0",
-    "exit_price": null,
+    "exit_price": 9.52,
     "entry_time": "2026-12-17T14:35:18.609150907Z",
-    "exit_reason": "Hold limit reached (3 trading day(s), limit 3) / pilot end"
+    "exit_reason": "Hold limit reached (3 trading day(s), limit 3) / pilot end",
+    "exit_time": "2026-12-18T18:23:05.894502077Z",
+    "pnl": 253.16,
+    "pnl_pct": 3.237,
+    "closed_date": "2026-12-18",
+    "scored": true
   },
   {
     "id": "2026-12-16-MSI-c2c9",
@@ -117,17 +132,22 @@
     "opened_date": "2026-12-16",
     "entry_order_id": "b1ba8d2b-365c-48e3-8162-ed27d0928cda",
     "entry_price": 544.214285,
-    "status": "closing",
+    "status": "closed",
     "exit_order_id": "f8284bcf-c6c8-47f5-8dd5-9f582d04f6e6",
-    "exit_price": null,
+    "exit_price": 559.44,
     "entry_time": "2026-12-17T14:34:10.733548653Z",
-    "exit_reason": "Hold limit reached (3 trading day(s), limit 3) / pilot end"
+    "exit_reason": "Hold limit reached (3 trading day(s), limit 3) / pilot end",
+    "exit_time": "2026-12-18T18:23:03.131582279Z",
+    "pnl": 213.16,
+    "pnl_pct": 2.798,
+    "closed_date": "2026-12-18",
+    "scored": true
   },
   {
     "id": "2026-12-18-ITUB-7e47",
     "symbol": "ITUB",
     "side": "buy",
-    "qty": 869,
+    "qty": 869.0,
     "ref_price": 6.775,
     "size_pct": 5.83,
     "confidence": 0.62,
@@ -147,9 +167,10 @@
     },
     "opened_date": "2026-12-18",
     "entry_order_id": "49715155-8092-4f63-a92c-3bb8cdecc7a8",
-    "entry_price": null,
-    "status": "pending",
+    "entry_price": 6.78,
+    "status": "open",
     "exit_order_id": null,
-    "exit_price": null
+    "exit_price": null,
+    "entry_time": "2026-12-18T18:23:55.005472927Z"
   }
 ]
