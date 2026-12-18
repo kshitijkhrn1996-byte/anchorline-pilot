@@ -24,10 +24,11 @@
     "opened_date": "2026-12-16",
     "entry_order_id": "56f72af9-56df-44d8-b797-13703c201719",
     "entry_price": 138.581538,
-    "status": "open",
-    "exit_order_id": null,
+    "status": "closing",
+    "exit_order_id": "75396a0b-ff1a-4cb5-bb16-858c72426789",
     "exit_price": null,
-    "entry_time": "2026-12-17T14:34:43.289346766Z"
+    "entry_time": "2026-12-17T14:34:43.289346766Z",
+    "exit_reason": "Hold limit reached (3 trading day(s), limit 3) / pilot end"
   },
   {
     "id": "2026-12-16-QBTS-808a",
@@ -54,10 +55,11 @@
     "opened_date": "2026-12-16",
     "entry_order_id": "2de73aab-8ff4-4639-ad6c-609f5de651dc",
     "entry_price": 9.306014,
-    "status": "open",
-    "exit_order_id": null,
+    "status": "closing",
+    "exit_order_id": "ee97cac6-e352-4f77-ab09-0286fba59a88",
     "exit_price": null,
-    "entry_time": "2026-12-17T14:34:33.02723524Z"
+    "entry_time": "2026-12-17T14:34:33.02723524Z",
+    "exit_reason": "Hold limit reached (3 trading day(s), limit 3) / pilot end"
   },
   {
     "id": "2026-12-16-FLG-db16",
@@ -84,10 +86,11 @@
     "opened_date": "2026-12-16",
     "entry_order_id": "b93f7248-e952-434d-a020-d2d16912f9e9",
     "entry_price": 9.221463,
-    "status": "open",
-    "exit_order_id": null,
+    "status": "closing",
+    "exit_order_id": "70cf2275-bf02-4965-8733-112f863556a0",
     "exit_price": null,
-    "entry_time": "2026-12-17T14:35:18.609150907Z"
+    "entry_time": "2026-12-17T14:35:18.609150907Z",
+    "exit_reason": "Hold limit reached (3 trading day(s), limit 3) / pilot end"
   },
   {
     "id": "2026-12-16-MSI-c2c9",
@@ -114,9 +117,39 @@
     "opened_date": "2026-12-16",
     "entry_order_id": "b1ba8d2b-365c-48e3-8162-ed27d0928cda",
     "entry_price": 544.214285,
-    "status": "open",
-    "exit_order_id": null,
+    "status": "closing",
+    "exit_order_id": "f8284bcf-c6c8-47f5-8dd5-9f582d04f6e6",
     "exit_price": null,
-    "entry_time": "2026-12-17T14:34:10.733548653Z"
+    "entry_time": "2026-12-17T14:34:10.733548653Z",
+    "exit_reason": "Hold limit reached (3 trading day(s), limit 3) / pilot end"
+  },
+  {
+    "id": "2026-12-18-ITUB-7e47",
+    "symbol": "ITUB",
+    "side": "buy",
+    "qty": 869,
+    "ref_price": 6.775,
+    "size_pct": 5.83,
+    "confidence": 0.62,
+    "reason": "HSBC upgraded Ita\u00fa Unibanco from Hold to Buy, providing a positive broker catalyst that should spur near-term institutional inflows into the ADR. The stock should see modest upside over the next 1-3 trading days as market participants position around improved outlooks for Brazilian financials. The trade would be invalidated by broad emerging market weakness or immediate profit-taking following the rating change.",
+    "news": {
+      "id": "alp-147633716",
+      "source": "fiscal.ai",
+      "headline": "HSBC Upgrades Ita\u00fa Unibanco Holding to Buy",
+      "url": "https://www.moomoo.com/hans/news/post/1008049413",
+      "published": "2026-12-18T17:01:48Z"
+    },
+    "source_trust": 0.6,
+    "rules_in_force": {
+      "max_position_pct": 10.0,
+      "max_hold_days": 3,
+      "min_cash_pct": 10.0
+    },
+    "opened_date": "2026-12-18",
+    "entry_order_id": "49715155-8092-4f63-a92c-3bb8cdecc7a8",
+    "entry_price": null,
+    "status": "pending",
+    "exit_order_id": null,
+    "exit_price": null
   }
 ]
