@@ -1,7 +1,7 @@
 {
   "fiscal.ai": {
-    "score": 0.768,
-    "wins": 3,
+    "score": 0.826,
+    "wins": 4,
     "losses": 1,
     "history": [
       {
@@ -27,6 +27,12 @@
         "trade": "2026-12-16-MSI-c2c9",
         "pnl_pct": 2.798,
         "score": 0.768
+      },
+      {
+        "date": "2026-12-21",
+        "trade": "2026-12-18-ITUB-7e47",
+        "pnl_pct": 0.005,
+        "score": 0.826
       }
     ]
   }

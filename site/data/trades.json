@@ -168,10 +168,15 @@
     "opened_date": "2026-12-18",
     "entry_order_id": "49715155-8092-4f63-a92c-3bb8cdecc7a8",
     "entry_price": 6.78,
-    "status": "closing",
+    "status": "closed",
     "exit_order_id": "5cc150ae-c827-4455-92c4-595bef23e965",
-    "exit_price": null,
+    "exit_price": 6.78031,
     "entry_time": "2026-12-18T18:23:55.005472927Z",
-    "exit_reason": "Hold limit reached (1 trading day(s), limit 3) / pilot end"
+    "exit_reason": "Hold limit reached (1 trading day(s), limit 3) / pilot end",
+    "exit_time": "2026-12-21T14:36:48.578844988Z",
+    "pnl": 0.27,
+    "pnl_pct": 0.005,
+    "closed_date": "2026-12-21",
+    "scored": true
   }
 ]
