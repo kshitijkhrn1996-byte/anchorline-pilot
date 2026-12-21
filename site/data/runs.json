@@ -111,5 +111,23 @@
       "out": 0
     },
     "cost_usd": 0.0
+  },
+  {
+    "date": "2026-12-21",
+    "time": "2026-12-21T21:50:38.402110+00:00",
+    "mode": "open",
+    "rule_changes": [],
+    "placed": [],
+    "market_view": null,
+    "rejected": null,
+    "no_trade_reason": "The pilot window has ended; no new positions.",
+    "exits": [],
+    "lessons": [],
+    "llm": {
+      "calls": 0,
+      "in": 0,
+      "out": 0
+    },
+    "cost_usd": 0.0
   }
 ]
