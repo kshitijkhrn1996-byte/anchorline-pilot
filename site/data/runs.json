@@ -225,5 +225,18 @@
       "out": 0
     },
     "cost_usd": 0.0
+  },
+  {
+    "date": "2026-12-25",
+    "time": "2026-12-25T00:10:53.501407+00:00",
+    "mode": "close",
+    "rule_changes": [],
+    "note": "market closed today",
+    "llm": {
+      "calls": 0,
+      "in": 0,
+      "out": 0
+    },
+    "cost_usd": 0.0
   }
 ]
