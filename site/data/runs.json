@@ -378,5 +378,18 @@
       "out": 0
     },
     "cost_usd": 0.0
+  },
+  {
+    "date": "2027-01-01",
+    "time": "2027-01-01T01:22:26.014332+00:00",
+    "mode": "close",
+    "rule_changes": [],
+    "note": "market closed today",
+    "llm": {
+      "calls": 0,
+      "in": 0,
+      "out": 0
+    },
+    "cost_usd": 0.0
   }
 ]
